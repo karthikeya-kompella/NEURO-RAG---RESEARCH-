@@ -118,10 +118,6 @@ bibtex@misc{karthikeya2026neurorag,
 }
 
 
-🔬 Research Paper
-
-📎 Full paper available on Zenodo: [INSERT YOUR ZENODO DOI LINK HERE]
-
 
 👤 Author
 
