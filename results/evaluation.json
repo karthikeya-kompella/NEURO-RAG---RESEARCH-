@@ -1,0 +1,281 @@
+{
+  "n_recordings": 112,
+  "n_recording_days": 19,
+  "signal_quality": {
+    "per_condition_mean_EQ": {
+      "CMPS": 45.3,
+      "HORROR": 75.2,
+      "MUSIC": 70.4,
+      "SCWT": 50.2,
+      "TMCT": 63.2
+    },
+    "low_quality_recordings": {
+      "CMPS": 12,
+      "HORROR": 6,
+      "MUSIC": 6,
+      "SCWT": 13,
+      "TMCT": 5
+    },
+    "kruskal_p": 7.55e-05
+  },
+  "biomarkers_kruskal_wallis": {
+    "TAR": {
+      "median": {
+        "CMPS": 2.534,
+        "HORROR": 1.8,
+        "MUSIC": 1.475,
+        "SCWT": 2.071,
+        "TMCT": 1.582
+      },
+      "H": 12.8,
+      "p": 0.0123,
+      "epsilon_squared": 0.082
+    },
+    "FAA": {
+      "median": {
+        "CMPS": 0.008,
+        "HORROR": 0.035,
+        "MUSIC": 0.073,
+        "SCWT": 0.036,
+        "TMCT": 0.01
+      },
+      "H": 2.74,
+      "p": 0.603,
+      "epsilon_squared": -0.012
+    },
+    "EI": {
+      "median": {
+        "CMPS": 0.491,
+        "HORROR": 0.47,
+        "MUSIC": 0.675,
+        "SCWT": 0.488,
+        "TMCT": 0.712
+      },
+      "H": 4.56,
+      "p": 0.336,
+      "epsilon_squared": 0.005
+    },
+    "stress_index": {
+      "median": {
+        "CMPS": 0.408,
+        "HORROR": 0.387,
+        "MUSIC": 0.369,
+        "SCWT": 0.391,
+        "TMCT": 0.405
+      },
+      "H": 5.62,
+      "p": 0.229,
+      "epsilon_squared": 0.015
+    }
+  },
+  "stress_index_auc_stress_tasks_vs_music": 0.629,
+  "stress_index_auc_horror_vs_music": 0.565,
+  "five_class": {
+    "v1-style: raw vectors, leave-one-recording-out": {
+      "kNN on unscaled vectors": {
+        "accuracy": 0.214,
+        "balanced_accuracy": 0.208,
+        "macro_f1": 0.195,
+        "correct": 24,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.389
+      }
+    },
+    "leave-one-recording-out": {
+      "NeuroRAG retrieval (kNN, k=5, cosine)": {
+        "accuracy": 0.286,
+        "balanced_accuracy": 0.288,
+        "macro_f1": 0.282,
+        "correct": 32,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.0188
+      },
+      "Logistic regression": {
+        "accuracy": 0.339,
+        "balanced_accuracy": 0.341,
+        "macro_f1": 0.337,
+        "correct": 38,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.000392
+      },
+      "SVM (RBF)": {
+        "accuracy": 0.25,
+        "balanced_accuracy": 0.248,
+        "macro_f1": 0.249,
+        "correct": 28,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.116
+      },
+      "Random forest": {
+        "accuracy": 0.304,
+        "balanced_accuracy": 0.3,
+        "macro_f1": 0.301,
+        "correct": 34,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.00602
+      },
+      "Quality only (EQ + clean-epoch ratio), random forest": {
+        "accuracy": 0.339,
+        "balanced_accuracy": 0.335,
+        "macro_f1": 0.333,
+        "correct": 38,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.000392
+      }
+    },
+    "leave-one-recording-day-out": {
+      "NeuroRAG retrieval (kNN, k=5, cosine)": {
+        "accuracy": 0.17,
+        "balanced_accuracy": 0.177,
+        "macro_f1": 0.156,
+        "correct": 19,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.821
+      },
+      "Logistic regression": {
+        "accuracy": 0.232,
+        "balanced_accuracy": 0.238,
+        "macro_f1": 0.235,
+        "correct": 26,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.229
+      },
+      "SVM (RBF)": {
+        "accuracy": 0.125,
+        "balanced_accuracy": 0.129,
+        "macro_f1": 0.128,
+        "correct": 14,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.986
+      },
+      "Random forest": {
+        "accuracy": 0.25,
+        "balanced_accuracy": 0.253,
+        "macro_f1": 0.253,
+        "correct": 28,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.116
+      },
+      "Quality only (EQ + clean-epoch ratio), random forest": {
+        "accuracy": 0.232,
+        "balanced_accuracy": 0.233,
+        "macro_f1": 0.234,
+        "correct": 26,
+        "n": 112,
+        "chance": 0.2,
+        "p_vs_chance": 0.229
+      }
+    }
+  },
+  "neurorag_day_out_permutation": {
+    "accuracy": 0.212,
+    "p": 0.9202,
+    "n_permutations": 500
+  },
+  "same_period_pairs_day_out": {
+    "HORROR vs MUSIC": {
+      "NeuroRAG retrieval (kNN, k=5, cosine)": {
+        "accuracy": 0.548,
+        "balanced_accuracy": 0.539,
+        "macro_f1": 0.526,
+        "correct": 23,
+        "n": 42,
+        "chance": 0.5,
+        "p_vs_chance": 0.322
+      },
+      "Logistic regression": {
+        "accuracy": 0.548,
+        "balanced_accuracy": 0.545,
+        "macro_f1": 0.545,
+        "correct": 23,
+        "n": 42,
+        "chance": 0.5,
+        "p_vs_chance": 0.322
+      },
+      "SVM (RBF)": {
+        "accuracy": 0.524,
+        "balanced_accuracy": 0.516,
+        "macro_f1": 0.506,
+        "correct": 22,
+        "n": 42,
+        "chance": 0.5,
+        "p_vs_chance": 0.439
+      },
+      "Random forest": {
+        "accuracy": 0.524,
+        "balanced_accuracy": 0.52,
+        "macro_f1": 0.519,
+        "correct": 22,
+        "n": 42,
+        "chance": 0.5,
+        "p_vs_chance": 0.439
+      },
+      "Quality only, random forest": {
+        "accuracy": 0.524,
+        "balanced_accuracy": 0.511,
+        "macro_f1": 0.481,
+        "correct": 22,
+        "n": 42,
+        "chance": 0.5,
+        "p_vs_chance": 0.439
+      }
+    },
+    "SCWT vs TMCT": {
+      "NeuroRAG retrieval (kNN, k=5, cosine)": {
+        "accuracy": 0.646,
+        "balanced_accuracy": 0.646,
+        "macro_f1": 0.646,
+        "correct": 31,
+        "n": 48,
+        "chance": 0.5,
+        "p_vs_chance": 0.0297
+      },
+      "Logistic regression": {
+        "accuracy": 0.708,
+        "balanced_accuracy": 0.708,
+        "macro_f1": 0.704,
+        "correct": 34,
+        "n": 48,
+        "chance": 0.5,
+        "p_vs_chance": 0.00276
+      },
+      "SVM (RBF)": {
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.625,
+        "macro_f1": 0.622,
+        "correct": 30,
+        "n": 48,
+        "chance": 0.5,
+        "p_vs_chance": 0.0557
+      },
+      "Random forest": {
+        "accuracy": 0.667,
+        "balanced_accuracy": 0.667,
+        "macro_f1": 0.666,
+        "correct": 32,
+        "n": 48,
+        "chance": 0.5,
+        "p_vs_chance": 0.0147
+      },
+      "Quality only, random forest": {
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.625,
+        "macro_f1": 0.619,
+        "correct": 30,
+        "n": 48,
+        "chance": 0.5,
+        "p_vs_chance": 0.0557
+      }
+    }
+  }
+}
